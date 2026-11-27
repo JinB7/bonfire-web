@@ -1,4 +1,5 @@
 import { GamesSection } from "@/app/lists/new/_components/games-section";
+import { InfoSection } from "@/app/lists/new/_components/info-section";
 import { TagsSection } from "@/app/lists/new/_components/tags-section";
 import { PageLayout } from "@/components/page-layout";
 
@@ -18,16 +19,7 @@ export default function NewListPage() {
         <div className="flex min-w-0 grow-999 basis-140 flex-col">
           <GamesSection />
           <TagsSection />
-
-          <section
-            aria-labelledby="info-title"
-            className="flex flex-col gap-6 border-t pt-12"
-          >
-            <h2 id="info-title" className="text-heading-lg text-fg">
-              제목과 소개
-            </h2>
-            {/* Field 제목(필수) + TextInput, Field 한 줄 소개(필수) + Textarea */}
-          </section>
+          <InfoSection />
         </div>
 
         <aside

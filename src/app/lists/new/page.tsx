@@ -1,5 +1,6 @@
 import { GamesSection } from "@/app/lists/new/_components/games-section";
 import { InfoSection } from "@/app/lists/new/_components/info-section";
+import { PreviewSection } from "@/app/lists/new/_components/preview-section";
 import { TagsSection } from "@/app/lists/new/_components/tags-section";
 import { PageLayout } from "@/components/page-layout";
 
@@ -22,15 +23,7 @@ export default function NewListPage() {
           <InfoSection />
         </div>
 
-        <aside
-          aria-labelledby="preview-title"
-          className="flex min-w-0 grow basis-80 flex-col gap-4 pt-8 lg:sticky lg:top-20"
-        >
-          <h2 id="preview-title" className="text-label-md text-fg">
-            미리보기
-          </h2>
-          {/* h2 아래 gap-1 안내(대표 이미지 이름) → ListCard → 등록 조건 체크리스트 → Button primary "등록"(전체 폭) */}
-        </aside>
+        <PreviewSection />
       </div>
     </PageLayout>
   );

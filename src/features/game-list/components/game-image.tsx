@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/styles/utils";
 
 export interface GameImageProps {
@@ -6,9 +7,16 @@ export interface GameImageProps {
   src?: string;
   alt?: string;
   className?: string;
+  /** 이미지 위에 얹는 것 (예: 목록 카드의 게임 수 배지) */
+  children?: ReactNode;
 }
 
-export function GameImage({ src, alt = "", className }: GameImageProps) {
+export function GameImage({
+  src,
+  alt = "",
+  className,
+  children,
+}: GameImageProps) {
   return (
     <div
       className={cn(
@@ -31,6 +39,7 @@ export function GameImage({ src, alt = "", className }: GameImageProps) {
           strokeWidth={1.75}
         />
       )}
+      {children}
     </div>
   );
 }

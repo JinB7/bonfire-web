@@ -9,6 +9,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         tag: "bg-line text-fg-secondary",
+        image: "bg-image-badge text-caption-sm text-on-image tabular-nums",
       },
     },
     defaultVariants: {

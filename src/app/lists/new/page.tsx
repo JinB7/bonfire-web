@@ -1,4 +1,5 @@
 import { GamesSection } from "@/app/lists/new/_components/games-section";
+import { TagsSection } from "@/app/lists/new/_components/tags-section";
 import { PageLayout } from "@/components/page-layout";
 
 export default function NewListPage() {
@@ -16,22 +17,7 @@ export default function NewListPage() {
         {/* form "목록 등록" 자리. 강조된 결과 없이 Enter를 누르면 GameSearch가 제출을 막지 않아 onSubmit에서 preventDefault가 필요하다 */}
         <div className="flex min-w-0 grow-999 basis-140 flex-col">
           <GamesSection />
-
-          <section
-            aria-labelledby="tags-title"
-            className="flex flex-col gap-4 border-t py-12"
-          >
-            <div className="flex flex-col gap-1">
-              {/* h2 옆 고른 개수 N/3 (items-baseline gap-3) */}
-              <h2 id="tags-title" className="text-heading-lg text-fg">
-                이 게임들, 어떤 상황에 추천하나요?
-              </h2>
-              <p className="text-caption text-fg-tertiary">
-                1~3개 골라주세요. 3개를 고르면 나머지는 잠겨요.
-              </p>
-            </div>
-            {/* FilterChipGroup × 3 (시간 · 에너지 · 감정) + FilterChip */}
-          </section>
+          <TagsSection />
 
           <section
             aria-labelledby="info-title"

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { TextareaWithCounter } from "@/components/textarea-with-counter";
 import {
   Field,
@@ -9,11 +8,21 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { INTRO_MAX_LENGTH } from "@/features/game-list/constants/game-list.constants";
 
-export function InfoSection() {
-  const [title, setTitle] = useState("");
-  const [intro, setIntro] = useState("");
+export interface InfoSectionProps {
+  title: string;
+  intro: string;
+  onTitleChange: (title: string) => void;
+  onIntroChange: (intro: string) => void;
+}
 
+export function InfoSection({
+  title,
+  intro,
+  onTitleChange,
+  onIntroChange,
+}: InfoSectionProps) {
   return (
     <section
       aria-labelledby="info-title"
@@ -29,7 +38,7 @@ export function InfoSection() {
             id="list-title"
             aria-describedby="list-title-helper"
             value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            onChange={(event) => onTitleChange(event.target.value)}
             placeholder="예: 퇴근하고 30분만 할 게임"
           />
           <FieldDescription id="list-title-helper">
@@ -41,8 +50,8 @@ export function InfoSection() {
           <TextareaWithCounter
             id="list-intro"
             value={intro}
-            onChange={(event) => setIntro(event.target.value)}
-            limit={60}
+            onChange={(event) => onIntroChange(event.target.value)}
+            limit={INTRO_MAX_LENGTH}
             placeholder="이 목록을 어떤 때 꺼내면 좋은지 적어주세요"
           />
         </Field>

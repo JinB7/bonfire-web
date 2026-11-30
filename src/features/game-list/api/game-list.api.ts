@@ -1,5 +1,6 @@
 import { apiRequest } from "@/lib/api/client";
 import type {
+  CreateGameListRequest,
   GameDetail,
   GameSummary,
 } from "@/features/game-list/types/game-list";
@@ -12,3 +13,6 @@ export const getAutocompleteGames = (keyword: string) =>
 
 export const getGameDetail = (appId: number) =>
   apiRequest<GameDetail>({ url: `/games/${appId}/detail` });
+
+export const createGameList = (body: CreateGameListRequest) =>
+  apiRequest<void>({ url: "/curation-lists", method: "POST", data: body });

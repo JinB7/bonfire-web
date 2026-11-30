@@ -6,25 +6,39 @@ import {
   GameSearch,
   type GameSearchResult,
 } from "@/features/game-list/components/game-search";
+import {
+  MAX_GAMES,
+  MIN_GAMES,
+} from "@/features/game-list/constants/game-list.constants";
 import { useAutocompleteGames } from "@/features/game-list/hooks/use-autocomplete-games";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
-interface AddedGame {
+export interface AddedGame {
   appId: number;
   name: string;
   comment: string;
 }
 
-export function GamesSection() {
+export interface GamesSectionProps {
+  addedGames: AddedGame[];
+  /** 대표 게임의 appId. 없으면 null */
+  featuredAppId: number | null;
+  onAddedGamesChange: (addedGames: AddedGame[]) => void;
+  onFeaturedAppIdChange: (featuredAppId: number | null) => void;
+}
+
+export function GamesSection({
+  addedGames,
+  featuredAppId,
+  onAddedGamesChange,
+  onFeaturedAppIdChange,
+}: GamesSectionProps) {
   const [query, setQuery] = useState("");
   const trimmedQuery = query.trim();
   // 비우면 기다리지 않고 빈 검색어로 바꿔, 곧바로 다시 입력해도 비우기 전 검색어가 이어지지 않게 한다
   const keyword = useDebouncedValue(trimmedQuery, trimmedQuery ? 300 : 0);
   const { data } = useAutocompleteGames(keyword);
-  const [addedGames, setAddedGames] = useState<AddedGame[]>([]);
-  // 대표는 최대 하나라 게임마다 두지 않고 대표 게임의 appId 하나로 둔다
-  const [featuredAppId, setFeaturedAppId] = useState<number | null>(null);
-  const isFull = addedGames.length >= 5;
+  const isFull = addedGames.length >= MAX_GAMES;
 
   // 결과는 입력창의 순간값이 아니라 반영된 검색어에 대한 것이다. 검색어가 비었으면(입력창을 비우면 곧바로 반영) 결과가 없다
   const results = keyword
@@ -36,25 +50,27 @@ export function GamesSection() {
     : undefined;
 
   const addGame = (game: GameSearchResult) => {
-    setAddedGames((games) => [
-      ...games,
+    onAddedGamesChange([
+      ...addedGames,
       { appId: Number(game.id), name: game.name, comment: "" },
     ]);
     setQuery("");
   };
 
   const changeComment = (appId: number, comment: string) =>
-    setAddedGames((games) =>
-      games.map((game) => (game.appId === appId ? { ...game, comment } : game)),
+    onAddedGamesChange(
+      addedGames.map((game) =>
+        game.appId === appId ? { ...game, comment } : game,
+      ),
     );
 
   const toggleFeatured = (appId: number) =>
-    setFeaturedAppId((current) => (current === appId ? null : appId));
+    onFeaturedAppIdChange(featuredAppId === appId ? null : appId);
 
   const removeGame = (appId: number) => {
-    setAddedGames((games) => games.filter((game) => game.appId !== appId));
+    onAddedGamesChange(addedGames.filter((game) => game.appId !== appId));
     // 대표를 빼면 대표가 없는 상태로 둔다. 남겨 두면 같은 게임을 다시 담았을 때 대표로 돌아온다
-    setFeaturedAppId((current) => (current === appId ? null : current));
+    if (featuredAppId === appId) onFeaturedAppIdChange(null);
   };
 
   return (
@@ -73,8 +89,8 @@ export function GamesSection() {
         onSelect={addGame}
         helper={
           isFull
-            ? "5개를 모두 담았어요."
-            : "3개 이상, 최대 5개까지 담을 수 있어요."
+            ? `${MAX_GAMES}개를 모두 담았어요.`
+            : `${MIN_GAMES}개 이상, 최대 ${MAX_GAMES}개까지 담을 수 있어요.`
         }
         disabled={isFull}
       />
@@ -82,7 +98,7 @@ export function GamesSection() {
         <h3 className="text-label-md text-fg">
           담은 게임{" "}
           <span className={isFull ? "text-fg" : "text-fg-tertiary"}>
-            {addedGames.length}/5
+            {addedGames.length}/{MAX_GAMES}
           </span>
         </h3>
         {/* 담은 게임이 없으면 목록 대신 EmptyState(점선 테두리), 순서 바꾸는 중에는 끄는 행 자리에 EditGameRowPlaceholder */}

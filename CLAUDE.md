@@ -40,6 +40,8 @@ src/
 │       │   └── <도메인>.keys.ts    # 쿼리 키
 │       ├── hooks/                  # 쿼리·뮤테이션 훅
 │       ├── components/             # 조합 재료
+│       ├── constants/
+│       │   └── <도메인>.constants.ts  # 여러 파일이 함께 쓰는 도메인 규칙 값 (MAX_GAMES)
 │       └── types/<도메인>.ts       # 도메인 타입
 ├── components/                     # 도메인 무관 공용 UI (Header, PageLayout)
 │   └── ui/                         # shadcn/ui 프리미티브 (Button, Autocomplete). shadcn CLI가 생성하는 위치
@@ -56,6 +58,10 @@ src/
 
 - 파일·폴더명은 kebab-case, 역할 접미사는 점으로 구분한다 (`game-list.api.ts`, `use-game-lists.ts`). 괄호 안은 export 이름이다
 - api/에는 React 없는 서버 통신 코드(fetch 함수, 쿼리 키)만 두고, React 훅은 hooks/에 둔다
+- 상수 위치
+  - 한 파일에서만 쓰는 상수는 따로 파일을 만들지 않고, 쓰는 파일 안에서 import 바로 아래에 선언한다
+  - 같은 도메인 규칙 값(개수·글자 수 한도 등)을 여러 파일이 쓰면 `features/<도메인>/constants/<도메인>.constants.ts`에 모은다
+  - 이름은 UPPER_SNAKE_CASE (`MAX_GAMES`)
 - 컴포넌트는 `function` 선언으로 쓰고 named export만 쓴다. 라우트 파일(page, layout, loading, error 등)은 Next.js 규칙대로 default export
 - props 타입은 `interface XxxProps`로 정의하고 export한다. union·조건부 타입이 필요할 때만 `type`
 - `src/components/ui/`의 shadcn 파일은 CLI가 만든 형태를 유지한다 (위 두 규칙 예외)

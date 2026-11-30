@@ -9,3 +9,10 @@ export interface GameDetail {
   shortDescription: string | null;
   headerImageUrl: string | null;
 }
+
+export interface CreateGameListRequest {
+  title: string;
+  intro: string;
+  tagIds: number[];
+  games: { appId: number; comment: string; sortOrder: number }[];
+}

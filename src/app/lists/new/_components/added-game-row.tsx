@@ -1,6 +1,7 @@
 "use client";
 
 import { EditGameRow } from "@/features/game-list/components/edit-game-row";
+import { COMMENT_MAX_LENGTH } from "@/features/game-list/constants/game-list.constants";
 import { useGameDetail } from "@/features/game-list/hooks/use-game-detail";
 
 export interface AddedGameRowProps {
@@ -33,7 +34,7 @@ export function AddedGameRow({
       descriptionLoading={isPending}
       featured={featured}
       comment={comment}
-      commentLimit={100}
+      commentLimit={COMMENT_MAX_LENGTH}
       onCommentChange={onCommentChange}
       onToggleFeatured={onToggleFeatured}
       onRemove={onRemove}

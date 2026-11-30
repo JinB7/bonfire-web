@@ -108,7 +108,7 @@ export function EditGameRow({
               fill={featured ? "currentColor" : "none"}
             />
           </Button>
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             aria-label="순서 바꾸기"
@@ -117,7 +117,7 @@ export function EditGameRow({
             {...dragHandleProps}
           >
             <GripVertical strokeWidth={1.75} />
-          </Button>
+          </Button> */}
           <Button
             variant="ghost"
             size="icon"

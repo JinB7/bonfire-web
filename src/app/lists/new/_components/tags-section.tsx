@@ -1,24 +1,35 @@
 "use client";
 
-import { useState } from "react";
 import { FilterChip, FilterChipGroup } from "@/components/filter-chip";
+import { MIN_TAGS } from "@/features/game-list/constants/game-list.constants";
 import { useTags } from "@/features/tag/hooks/use-tags";
 import type { TagAxis } from "@/features/tag/types/tag";
 
-export function TagsSection() {
-  const { data: axes = [] } = useTags();
-  const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
+export interface TagsSectionProps {
+  selectedTagIds: number[];
+  onSelectedTagIdsChange: (selectedTagIds: number[]) => void;
+}
 
-  const toggleTag = (axis: TagAxis, tagId: number) =>
-    setSelectedTagIds((ids) => {
-      if (ids.includes(tagId)) return ids.filter((id) => id !== tagId);
+export function TagsSection({
+  selectedTagIds,
+  onSelectedTagIdsChange,
+}: TagsSectionProps) {
+  const { data: axes = [] } = useTags();
+
+  const toggleTag = (axis: TagAxis, tagId: number) => {
+    if (selectedTagIds.includes(tagId)) {
+      onSelectedTagIdsChange(selectedTagIds.filter((id) => id !== tagId));
+    } else if (axis.maxSelect === 1) {
       // 하나만 고르는 축은 잠그지 않고, 같은 축에서 고른 태그를 빼고 새 태그로 옮긴다
-      if (axis.maxSelect === 1) {
-        const axisTagIds = axis.tags.map((tag) => tag.id);
-        return [...ids.filter((id) => !axisTagIds.includes(id)), tagId];
-      }
-      return [...ids, tagId];
-    });
+      const axisTagIds = axis.tags.map((tag) => tag.id);
+      onSelectedTagIdsChange([
+        ...selectedTagIds.filter((id) => !axisTagIds.includes(id)),
+        tagId,
+      ]);
+    } else {
+      onSelectedTagIdsChange([...selectedTagIds, tagId]);
+    }
+  };
 
   return (
     <section
@@ -30,7 +41,8 @@ export function TagsSection() {
           이 게임들, 어떤 상황에 추천하나요?
         </h2>
         <p className="text-caption text-fg-tertiary">
-          고른 태그로 다른 사람이 이 목록을 찾아요. 1개 이상 골라주세요.
+          고른 태그로 다른 사람이 이 목록을 찾아요. {MIN_TAGS}개 이상
+          골라주세요.
         </p>
       </div>
       <div className="flex flex-col gap-4">

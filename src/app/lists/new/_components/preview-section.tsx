@@ -1,17 +1,51 @@
+"use client";
+
 import { Check, Circle } from "lucide-react";
+import type { AddedGame } from "@/app/lists/new/_components/games-section";
 import { Button } from "@/components/ui/button";
 import { ListCard } from "@/features/game-list/components/list-card";
+import { useGameDetail } from "@/features/game-list/hooks/use-game-detail";
+import { useTags } from "@/features/tag/hooks/use-tags";
 import { cn } from "@/lib/styles/utils";
 
-// 아직 폼 상태를 연결하지 않아 아무것도 입력하지 않은 처음 화면의 값으로 그린다
-const checks = [
-  { label: "게임 3개 이상 담기 (0/5)", done: false },
-  { label: "상황 태그 1개 이상 고르기", done: false },
-  { label: "제목 쓰기", done: false },
-  { label: "한 줄 소개 쓰기", done: false },
-];
+export interface PreviewSectionProps {
+  addedGames: AddedGame[];
+  /** 대표 게임의 appId. 없으면 null */
+  featuredAppId: number | null;
+  selectedTagIds: number[];
+  title: string;
+  intro: string;
+  /** 등록 조건 체크리스트 */
+  checks: { label: string; done: boolean }[];
+  /** false면 등록 버튼을 끈다 */
+  canSubmit: boolean;
+}
 
-export function PreviewSection() {
+export function PreviewSection({
+  addedGames,
+  featuredAppId,
+  selectedTagIds,
+  title,
+  intro,
+  checks,
+  canSubmit,
+}: PreviewSectionProps) {
+  const { data: axes = [] } = useTags();
+  const featuredGame = addedGames.find((game) => game.appId === featuredAppId);
+  // 대표를 고르지 않으면 맨 위 게임의 이미지를 쓴다
+  const imageGame = featuredGame ?? addedGames.at(0);
+  const { data: imageDetail } = useGameDetail(imageGame?.appId);
+  // 고른 순서가 아니라 축 순서, 그 안의 태그 순서로 보여준다
+  const tags = axes
+    .flatMap((axis) => axis.tags)
+    .filter((tag) => selectedTagIds.includes(tag.id))
+    .map((tag) => tag.name);
+  const imageLabel = featuredGame
+    ? `${featuredGame.name} (★)`
+    : imageGame
+      ? `${imageGame.name} (맨 위 게임)`
+      : "없음";
+
   return (
     <aside
       aria-labelledby="preview-title"
@@ -22,10 +56,20 @@ export function PreviewSection() {
           미리보기
         </h2>
         <p className="text-caption text-fg-tertiary">
-          메인에서 이렇게 보여요 · 대표 이미지 없음
+          메인에서 이렇게 보여요 · 대표 이미지 {imageLabel}
         </p>
       </div>
-      <ListCard title="목록 제목" author={{ name: "지우" }} />
+      {/* 로그인이 아직 없어 작성자는 고정 값으로 그린다 */}
+      <ListCard
+        title={title.trim() ? title : "목록 제목"}
+        intro={intro || undefined}
+        tags={tags}
+        games={addedGames.slice(0, 2).map((game) => game.name)}
+        gameCount={addedGames.length}
+        author={{ name: "지우" }}
+        imageSrc={imageDetail?.headerImageUrl ?? undefined}
+        imageAlt={imageGame?.name}
+      />
       <div className="flex flex-col gap-2 rounded-lg border p-4">
         <h3 className="text-caption text-fg-tertiary">등록하려면</h3>
         <ul className="flex flex-col gap-2">
@@ -48,7 +92,12 @@ export function PreviewSection() {
           ))}
         </ul>
       </div>
-      <Button variant="primary" className="w-full" disabled>
+      <Button
+        type="submit"
+        variant="primary"
+        className="w-full"
+        disabled={!canSubmit}
+      >
         등록
       </Button>
     </aside>

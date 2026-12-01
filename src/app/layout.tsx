@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/toast";
 import { cn } from "@/lib/styles/utils";
 import { QueryProvider } from "@/providers/query-provider";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Button variant="ghost">로그인</Button>
         </Header>
         <QueryProvider>{children}</QueryProvider>
+        <Toaster />
       </body>
     </html>
   );

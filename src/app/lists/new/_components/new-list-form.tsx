@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 import {
   GamesSection,
@@ -8,6 +9,7 @@ import {
 import { InfoSection } from "@/app/lists/new/_components/info-section";
 import { PreviewSection } from "@/app/lists/new/_components/preview-section";
 import { TagsSection } from "@/app/lists/new/_components/tags-section";
+import { toast } from "@/components/ui/toast";
 import {
   INTRO_MAX_LENGTH,
   MAX_GAMES,
@@ -17,6 +19,7 @@ import {
 import { useCreateGameList } from "@/features/game-list/hooks/use-create-game-list";
 
 export function NewListForm() {
+  const router = useRouter();
   const [addedGames, setAddedGames] = useState<AddedGame[]>([]);
   const [featuredAppId, setFeaturedAppId] = useState<number | null>(null);
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
@@ -61,8 +64,17 @@ export function NewListForm() {
         })),
       },
       {
-        onSuccess: () => alert("목록을 등록했어요."),
-        onError: () => alert("목록을 등록하지 못했어요."),
+        onSuccess: () => {
+          toast.add({ title: "목록을 등록했어요." });
+          setAddedGames([]);
+          setFeaturedAppId(null);
+          setSelectedTagIds([]);
+          setTitle("");
+          setIntro("");
+          router.replace("/");
+        },
+        onError: () =>
+          toast.add({ type: "error", title: "목록을 등록하지 못했어요." }),
       },
     );
   };

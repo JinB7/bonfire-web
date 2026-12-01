@@ -1,7 +1,9 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { AddedGameRow } from "@/app/lists/new/_components/added-game-row";
+import { EmptyState } from "@/components/empty-state";
 import {
   GameSearch,
   type GameSearchResult,
@@ -101,24 +103,33 @@ export function GamesSection({
             {addedGames.length}/{MAX_GAMES}
           </span>
         </h3>
-        {/* 담은 게임이 없으면 목록 대신 EmptyState(점선 테두리), 순서 바꾸는 중에는 끄는 행 자리에 EditGameRowPlaceholder */}
-        <ol className="flex flex-col gap-2">
-          {addedGames.map((game) => (
-            <li key={game.appId}>
-              <AddedGameRow
-                appId={game.appId}
-                name={game.name}
-                featured={game.appId === featuredAppId}
-                comment={game.comment}
-                onCommentChange={(comment) =>
-                  changeComment(game.appId, comment)
-                }
-                onToggleFeatured={() => toggleFeatured(game.appId)}
-                onRemove={() => removeGame(game.appId)}
-              />
-            </li>
-          ))}
-        </ol>
+        {addedGames.length === 0 ? (
+          <div className="rounded-md border border-dashed border-line-strong">
+            <EmptyState
+              icon={Search}
+              title="아직 담은 게임이 없어요"
+              description={`위에서 게임 이름을 검색해 ${MIN_GAMES}개 이상 담아주세요.`}
+            />
+          </div>
+        ) : (
+          <ol className="flex flex-col gap-2">
+            {addedGames.map((game) => (
+              <li key={game.appId}>
+                <AddedGameRow
+                  appId={game.appId}
+                  name={game.name}
+                  featured={game.appId === featuredAppId}
+                  comment={game.comment}
+                  onCommentChange={(comment) =>
+                    changeComment(game.appId, comment)
+                  }
+                  onToggleFeatured={() => toggleFeatured(game.appId)}
+                  onRemove={() => removeGame(game.appId)}
+                />
+              </li>
+            ))}
+          </ol>
+        )}
         <p className="text-caption text-fg-tertiary">
           이름 아래 설명은 담는 순간 스팀에서 받아와 그대로 보여줘요(고칠 수
           없어요). 별을 고르지 않으면 맨 위 게임의 이미지가 메인 카드에 쓰여요.

@@ -101,6 +101,7 @@ export function ListFeedSection({
                     games={list.previewGameNames}
                     gameCount={list.gameCount}
                     imageSrc={list.headerImageUrl ?? undefined}
+                    href={`/lists/${list.id}`}
                   />
                 </li>
               ))}

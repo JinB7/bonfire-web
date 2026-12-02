@@ -1,0 +1,97 @@
+"use client";
+
+import { format } from "date-fns";
+import { Ellipsis } from "lucide-react";
+import Link from "next/link";
+import { IconButton } from "@/components/icon-button";
+import { SaveToggle } from "@/components/save-toggle";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const DUMMY_LIST = {
+  authorName: "지우",
+  createdAt: "2026.11.30",
+  saves: 37,
+  saved: false,
+  isAuthor: true,
+};
+
+export interface ListInfoSectionProps {
+  tags: string[];
+  title: string;
+  intro: string;
+  /** 작성자. null이면 "비회원"으로 표시하고 아바타와 ⋯ 메뉴를 숨긴다 */
+  userId: number | null;
+  createdAt: string;
+}
+
+export function ListInfoSection({
+  tags,
+  title,
+  intro,
+  userId,
+  createdAt,
+}: ListInfoSectionProps) {
+  const isGuest = userId === null;
+
+  return (
+    <header className="flex flex-col gap-4 border-b pb-8">
+      <div className="flex flex-wrap gap-1">
+        {tags.map((tag) => (
+          <Badge key={tag}>{tag}</Badge>
+        ))}
+      </div>
+      <h1 className="text-title-md text-fg md:text-title-lg">{title}</h1>
+      <p className="border-l-2 border-line-voice pl-3 text-quote-lg text-fg">
+        {intro}
+      </p>
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <p className="flex items-center gap-2 text-caption text-fg-tertiary">
+          {!isGuest && (
+            <Avatar size="sm" aria-hidden>
+              <AvatarFallback>
+                {Array.from(DUMMY_LIST.authorName)[0]}
+              </AvatarFallback>
+            </Avatar>
+          )}
+          <span>
+            {isGuest ? "비회원" : DUMMY_LIST.authorName} ·{" "}
+            {format(createdAt, "yyyy.MM.dd")}
+          </span>
+        </p>
+        <div className="flex items-center gap-2">
+          {/* <SaveToggle saved={DUMMY_LIST.saved} count={DUMMY_LIST.saves} /> */}
+          <Button variant="secondary">링크 복사</Button>
+          {/* {!isGuest && DUMMY_LIST.isAuthor && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<IconButton icon={Ellipsis} label="더보기" />}
+              />
+              <DropdownMenuContent
+                align="end"
+                aria-label="목록 관리"
+                className="w-40"
+              >
+                <DropdownMenuGroup>
+                  <DropdownMenuLinkItem render={<Link href="/lists/new" />}>
+                    수정
+                  </DropdownMenuLinkItem>
+                  <DropdownMenuItem variant="danger">삭제</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )} */}
+        </div>
+      </div>
+    </header>
+  );
+}

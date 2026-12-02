@@ -10,6 +10,8 @@ const toggleVariants = cva(
     variants: {
       variant: {
         chip: "relative h-control-md rounded-full border border-line-strong px-3 text-label-md text-fg-secondary after:absolute after:top-1/2 after:left-1/2 after:size-[max(100%,var(--control-lg))] after:-translate-x-1/2 after:-translate-y-1/2 hover:bg-surface-overlay disabled:border-line disabled:bg-transparent disabled:text-fg-disabled aria-pressed:border-line-selected aria-pressed:bg-surface-selected aria-pressed:text-fg md:h-control-sm md:after:hidden",
+        outline:
+          "h-control-lg rounded-md border border-line-strong px-3 text-label-md text-fg hover:bg-surface-selected aria-pressed:border-line-selected aria-pressed:bg-surface-selected md:h-control-md",
       },
     },
     defaultVariants: {

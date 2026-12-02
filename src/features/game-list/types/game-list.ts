@@ -27,3 +27,20 @@ export interface GameListSummary {
   previewGameNames: string[];
   tagNames: string[];
 }
+
+/** GET /curation-lists/:id 응답 */
+export interface GameListDetail {
+  id: number;
+  title: string;
+  intro: string;
+  tagNames: string[];
+  userId: number | null;
+  createdAt: string;
+  games: {
+    appId: number;
+    name: string;
+    comment: string | null;
+    headerImageUrl: string | null;
+    shortDescription: string | null;
+  }[];
+}

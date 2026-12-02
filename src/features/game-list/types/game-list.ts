@@ -16,3 +16,14 @@ export interface CreateGameListRequest {
   tagIds: number[];
   games: { appId: number; comment: string; sortOrder: number }[];
 }
+
+/** GET /curation-lists 응답 항목 */
+export interface GameListSummary {
+  id: number;
+  title: string;
+  intro: string;
+  gameCount: number;
+  headerImageUrl: string | null;
+  previewGameNames: string[];
+  tagNames: string[];
+}

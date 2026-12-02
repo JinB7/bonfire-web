@@ -97,12 +97,19 @@ export function GamesSection({
         disabled={isFull}
       />
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-md text-fg">
-          담은 게임{" "}
-          <span className={isFull ? "text-fg" : "text-fg-tertiary"}>
-            {addedGames.length}/{MAX_GAMES}
-          </span>
-        </h3>
+        <div className="flex flex-wrap items-baseline gap-x-2">
+          <h3 className="text-label-md text-fg">
+            담은 게임{" "}
+            <span className={isFull ? "text-fg" : "text-fg-tertiary"}>
+              {addedGames.length}/{MAX_GAMES}
+            </span>
+          </h3>
+          {isFull && (
+            <p className="text-caption text-fg-tertiary">
+              하나를 빼면(X) 검색창이 다시 열려요.
+            </p>
+          )}
+        </div>
         {addedGames.length === 0 ? (
           <div className="rounded-md border border-dashed border-line-strong">
             <EmptyState

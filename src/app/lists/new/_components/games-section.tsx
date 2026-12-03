@@ -39,7 +39,7 @@ export function GamesSection({
   const trimmedQuery = query.trim();
   // 비우면 기다리지 않고 빈 검색어로 바꿔, 곧바로 다시 입력해도 비우기 전 검색어가 이어지지 않게 한다
   const keyword = useDebouncedValue(trimmedQuery, trimmedQuery ? 300 : 0);
-  const { data } = useAutocompleteGames(keyword);
+  const { data, isError } = useAutocompleteGames(keyword);
   const isFull = addedGames.length >= MAX_GAMES;
 
   // 결과는 입력창의 순간값이 아니라 반영된 검색어에 대한 것이다. 검색어가 비었으면(입력창을 비우면 곧바로 반영) 결과가 없다
@@ -83,7 +83,6 @@ export function GamesSection({
       <h2 id="games-title" className="text-heading-lg text-fg">
         게임 담기
       </h2>
-      {/* 5개 찼을 때 placeholder, error는 아직 연결하지 않았다 */}
       <GameSearch
         query={query}
         onQueryChange={setQuery}
@@ -93,6 +92,9 @@ export function GamesSection({
           isFull
             ? `${MAX_GAMES}개를 모두 담았어요.`
             : `${MIN_GAMES}개 이상, 최대 ${MAX_GAMES}개까지 담을 수 있어요.`
+        }
+        error={
+          isError ? "검색하지 못했어요. 잠시 후 다시 입력해 주세요." : undefined
         }
         disabled={isFull}
       />

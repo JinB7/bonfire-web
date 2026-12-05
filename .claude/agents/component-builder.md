@@ -23,8 +23,7 @@ skills:
    - 둘 다 없으면 '파일 위치' 규칙에 맞는 곳에 직접 만듭니다 (예: Header, PageLayout → `src/components/`).
 
 3. 컴포넌트를 구현합니다. shadcn 파일의 기본 클래스는 `bonfire` 스킬 기준으로 바꿉니다. 도메인 컴포넌트면 2단계의 ui 컴포넌트를 조합해 '파일 위치' 규칙대로 만듭니다 (예: GameSearch → `ui/autocomplete` 조합, `src/features/game-list/components/`).
-4. `bonfire` 스킬의 자가 점검 grep, `npm run typecheck`, `npm run lint`를 실행하고 걸린 항목을 고칩니다.
-5. 결과를 메인 세션에 반환합니다.
+4. 결과를 메인 세션에 반환합니다.
 
 ## 규칙
 

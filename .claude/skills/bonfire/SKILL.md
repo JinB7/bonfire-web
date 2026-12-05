@@ -291,23 +291,6 @@ shadcn 변수는 Bonfire 값을 가리킨다. 그래서 `src/components/ui`의 s
 
 새 토큰이 필요하면 globals.css에 직접 추가하지 않는다. 디자인 시스템에 먼저 추가하고(이름 패턴 `{분류}-{역할}[-{상태}]`, 컴포넌트 이름 금지, 새 유채색 금지), `bonfire.tokens.json`을 다시 가져온 뒤 globals.css에 매핑한다.
 
-## 작성 후 자가 점검
+## 자가 점검
 
-이번에 만들거나 수정한 파일을 넣어 실행한다. 결과가 나오면 위 표 기준으로 고친다(허용된 임의값은 걸리지 않는다).
-
-```bash
-grep -nE \
-  -e '\[#[0-9a-fA-F]{3,8}\]|rgba?\(|style=\{\{|\[var\(--' \
-  -e '\b(bg|text|border|ring|outline|fill|stroke|divide)-(white|black|(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]+)\b' \
-  -e '\b(bg|text|border|ring|outline)-[a-z-]+/[0-9]+' \
-  -e '\b(drop-)?shadow(-[a-z0-9]+)?\b' \
-  -e '\brounded(-[a-z]{1,2})?-(2xl|3xl|4xl|\[)|\brounded([^a-z-]|$)' \
-  -e '\bfont-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b|\b(leading|tracking)-|\btext-(xs|sm|base|lg|[2-9]?xl)\b' \
-  -e '\b(sm|xl|2xl):[^[:space:]]' \
-  -e '\boutline-none\b|\bfocus(-visible)?:ring' \
-  -e '\bopacity-[0-9]' \
-  -e '\btext-primary([^a-z-]|$)' \
-  -e '\b(bg|text|border|ring|outline|fill|stroke)-(background|foreground|card|popover|muted|accent|secondary|destructive|border|input|ring)(-foreground)?\b|\b(text|bg|border)-primary-foreground\b|\bring-offset-' \
-  -e '(^|[[:space:]"'"'"'`:])-?(p[xytrblse]?|m[xytrblse]?|gap(-[xy])?|space-[xy])-(5|7|9|10|11|1[3-5]|1[7-9]|[2-9][0-9]|[1-9]\.5)\b' \
-  <파일들>
-```
+금지 클래스 일부(색·그림자·반경·글자·간격·구간·포커스·투명도)는 `scripts/check-bonfire.sh`가 검사하고, 파일을 고칠 때 훅이 자동으로 돌린다. 리뷰할 때는 `npm run check:bonfire -- <파일들>`로 직접 돌린다. 이모지, 허용 목록 밖 임의값(`text-[15px]` 등), 화면 규칙은 검사되지 않으니 직접 확인한다.

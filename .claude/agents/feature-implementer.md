@@ -21,7 +21,7 @@ When invoked:
 
 규칙
 
-- 화면 유지: 마크업·스타일은 바꾸지 않는다. `components/` 폴더(src/components, features/*/components)의 컴포넌트는 수정하지 않는다.
+- 화면 유지: 보이는 화면은 바꾸지 않는다. 상태와 API에 맞추려고 섹션을 나누거나 마크업을 다른 파일로 옮기는 것은 해도 된다. `components/` 폴더(src/components, features/*/components)의 컴포넌트는 수정하지 않는다.
 - 상태 위치: page.tsx와 layout.tsx에는 'use client'를 붙이지 않는다. 상태와 핸들러는 라우트 폴더의 `_components/`나 hook으로 내린다.
 - API: `api-patterns` 스킬을 따른다. 기존 코드가 스킬과 다르면 새 코드는 스킬대로 쓰고, 기존 코드는 요청 범위가 아니면 고치지 않는다. 엔드포인트나 응답 타입이 요청과 코드 어디에도 없으면 지어내지 않고 확인 필요에 적는다.
 - 테스트 수정 금지: 테스트가 실패하면 테스트를 고치지 말고 구현을 고친다. 고쳐지지 않으면 확인 필요에 적는다.

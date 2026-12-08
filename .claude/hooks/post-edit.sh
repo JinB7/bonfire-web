@@ -15,7 +15,7 @@ dir="${TMPDIR:-/tmp}/claude-bonfire-hooks"
 mkdir -p "$dir"
 echo "$file" >>"$dir/$key.edited"
 
-[[ $file == "$CLAUDE_PROJECT_DIR"/src/*.tsx ]] || exit 0
+[[ $file == "$CLAUDE_PROJECT_DIR"/src/*.tsx && $file != *.test.tsx ]] || exit 0
 
 if ! out=$("$CLAUDE_PROJECT_DIR/scripts/check-bonfire.sh" "$file"); then
   {

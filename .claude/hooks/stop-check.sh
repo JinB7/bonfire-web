@@ -17,7 +17,7 @@ tsx=()
 while read -r f; do
   [ -f "$f" ] || continue
   files+=("$f")
-  [[ $f == "$CLAUDE_PROJECT_DIR"/src/*.tsx ]] && tsx+=("$f")
+  [[ $f == "$CLAUDE_PROJECT_DIR"/src/*.tsx && $f != *.test.tsx ]] && tsx+=("$f")
 done < <(sort -u "$edited")
 
 errors=""

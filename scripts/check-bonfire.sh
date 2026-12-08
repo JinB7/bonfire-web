@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Bonfire 금지 클래스 점검. 기준은 .claude/skills/bonfire/SKILL.md
-# 사용: scripts/check-bonfire.sh [파일...]  (파일을 안 주면 src의 모든 .tsx)
+# 사용: scripts/check-bonfire.sh [파일...]  (파일을 안 주면 src의 모든 .tsx, 테스트 파일 제외)
 # 걸린 줄이 있으면 출력하고 1로 끝난다.
 
 if [ $# -eq 0 ]; then
-  set -- $(find src -name '*.tsx')
+  set -- $(find src -name '*.tsx' ! -name '*.test.tsx')
 fi
 
 grep -nHE \

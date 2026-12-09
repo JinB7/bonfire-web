@@ -28,6 +28,13 @@ export interface GameListSummary {
   tagNames: string[];
 }
 
+/** GET /curation-lists 응답 (커서 기반 한 페이지) */
+export interface GameListPage {
+  items: GameListSummary[];
+  nextCursor: number | null;
+  hasNext: boolean;
+}
+
 /** GET /curation-lists/:id 응답 */
 export interface GameListDetail {
   id: number;

@@ -2,6 +2,7 @@
 
 import { CircleAlert, Layers } from "lucide-react";
 import Link from "next/link";
+import { useEffect } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,6 +10,7 @@ import { ListCard } from "@/features/game-list/components/list-card";
 import { ListCardSkeleton } from "@/features/game-list/components/list-card-skeleton";
 import { useGameLists } from "@/features/game-list/hooks/use-game-lists";
 import type { TagAxis } from "@/features/tag/types/tag";
+import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/styles/utils";
 
 const SKELETON_CARD_COUNT = 6;
@@ -22,28 +24,41 @@ export function ListFeedSection({
   axes,
   selectedTagIds,
 }: ListFeedSectionProps) {
-  const { data: lists, isPending, refetch } = useGameLists();
+  const {
+    data,
+    isPending,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useGameLists(selectedTagIds);
+  const { ref: listEndRef, inView: isListEndInView } = useInView();
 
-  // TODO: 목록 응답에 태그 id가 없어 이름으로 맞춘다. 백엔드가 tagIds를 주면 id로 비교한다
-  const selectedNamesByAxis = axes
-    .map((axis) =>
-      axis.tags
-        .filter((tag) => selectedTagIds.includes(tag.id))
-        .map((tag) => tag.name),
-    )
-    .filter((names) => names.length > 0);
+  // 다음 페이지가 실패하면 '다시 시도'를 누를 때까지 자동으로 다시 요청하지 않는다
+  useEffect(() => {
+    if (
+      isListEndInView &&
+      hasNextPage &&
+      !isFetchingNextPage &&
+      !isFetchNextPageError
+    ) {
+      fetchNextPage();
+    }
+  }, [
+    isListEndInView,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  ]);
 
-  const visibleLists =
-    lists?.filter((list) =>
-      selectedNamesByAxis.every((names) =>
-        names.some((name) => list.tagNames.includes(name)),
-      ),
-    ) ?? [];
+  const lists = data?.pages.flatMap((page) => page.items);
   const tags = axes.flatMap((axis) => axis.tags);
   const selectedTagNames = selectedTagIds.map(
     (id) => tags.find((tag) => tag.id === id)?.name,
   );
-  const countLabel =
+  const listLabel =
     selectedTagNames.length > 0
       ? `${selectedTagNames.join(" · ")}에 맞는 목록`
       : "전체 목록";
@@ -86,26 +101,42 @@ export function ListFeedSection({
         <>
           <div className="flex min-h-control-lg items-center border-b">
             <p aria-live="polite" className="text-caption text-fg-tertiary">
-              {countLabel} {visibleLists.length}개
+              {listLabel}
             </p>
           </div>
-          {visibleLists.length > 0 ? (
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
-              {visibleLists.map((list) => (
-                <li key={list.id}>
-                  <ListCard
-                    className="h-full"
-                    title={list.title}
-                    intro={list.intro}
-                    tags={list.tagNames}
-                    games={list.previewGameNames}
-                    gameCount={list.gameCount}
-                    imageSrc={list.headerImageUrl ?? undefined}
-                    href={`/lists/${list.id}`}
-                  />
-                </li>
-              ))}
-            </ul>
+          {lists.length > 0 ? (
+            <>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
+                {lists.map((list) => (
+                  <li key={list.id}>
+                    <ListCard
+                      className="h-full"
+                      title={list.title}
+                      intro={list.intro}
+                      tags={list.tagNames}
+                      games={list.previewGameNames}
+                      gameCount={list.gameCount}
+                      imageSrc={list.headerImageUrl ?? undefined}
+                      href={`/lists/${list.id}`}
+                    />
+                  </li>
+                ))}
+                {isFetchingNextPage &&
+                  Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
+                    <li key={`skeleton-${index}`} aria-hidden>
+                      <ListCardSkeleton />
+                    </li>
+                  ))}
+              </ul>
+              {isFetchNextPageError && !isFetchingNextPage && (
+                <div className="flex justify-center">
+                  <Button variant="secondary" onClick={() => fetchNextPage()}>
+                    다시 시도
+                  </Button>
+                </div>
+              )}
+              <div ref={listEndRef} />
+            </>
           ) : (
             <div className="flex flex-col items-center rounded-lg border pb-12">
               <EmptyState

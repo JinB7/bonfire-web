@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { HeaderLoginButton } from "@/app/_components/header-login-button";
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toast";
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Button variant="primary" size="sm">
             목록 만들기
           </Button>
-          <Button variant="ghost">로그인</Button>
+          <HeaderLoginButton />
         </Header>
         <QueryProvider>{children}</QueryProvider>
         <Toaster />

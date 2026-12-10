@@ -15,11 +15,14 @@ const buttonVariants = cva(
           "border-transparent text-fg-secondary hover:bg-surface-selected active:bg-surface-selected disabled:bg-transparent disabled:text-fg-disabled",
         danger:
           "border-danger bg-danger text-on-danger disabled:border-line-strong disabled:bg-canvas disabled:text-fg-disabled",
+        naver: "border-naver bg-naver text-on-naver",
+        kakao: "border-kakao bg-kakao text-on-kakao",
       },
       size: {
         md: "h-control-lg md:h-control-md",
         sm: "relative h-control-sm px-3 after:absolute after:top-1/2 after:left-1/2 after:size-[max(100%,var(--control-lg))] after:-translate-x-1/2 after:-translate-y-1/2 md:after:hidden",
         icon: "size-control-lg md:size-control-md [&_svg:not([class*='size-'])]:size-icon-md",
+        xl: "h-control-xl px-4 [&_svg:not([class*='size-'])]:size-icon-md",
       },
     },
     compoundVariants: [

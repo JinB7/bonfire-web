@@ -28,6 +28,7 @@ skills:
 ## 규칙
 
 - 파일 위치: 도메인 컴포넌트는 `src/features/<도메인>/components/`, 도메인 무관 공용 UI는 `src/components/`, shadcn 파일(CLI로 추가한 것과 레지스트리에 없어 직접 작성한 Base UI 래퍼)은 `src/components/ui/`.
+- 도메인 판단: 한 기능(로그인, 게임 목록 등)에서만 쓰는 컴포넌트는 그 도메인에 둔다. 폴더가 없으면 새로 만든다 (예: SocialButton → `features/auth/components/`). 애매하면 확인 필요에 적는다.
 - 레이어 경계: `src/components/ui/`에는 도메인 문구를 넣지 않는다. feature 컴포넌트는 `ui/` 컴포넌트를 조합하고 `@base-ui/react`를 직접 import하지 않는다.
 - 기존 컴포넌트 우선: `src/components/`에 이미 있는 컴포넌트는 shadcn으로 다시 추가하지 않는다.
 - 디자인에 없는 컴포넌트: 요청받은 컴포넌트가 링크에 없으면 `bonfire` 스킬에 규칙이 있는지 찾는다(예: PageLayout → 반응형의 "페이지 틀"). 있으면 그 규칙으로 구현하고 근거를 구현 내용에 적는다. 없으면 구현하지 않고 확인 필요에 적는다.

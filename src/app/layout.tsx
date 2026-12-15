@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { HeaderLoginButton } from "@/app/_components/header-login-button";
+import { HeaderAccount } from "@/app/_components/header-account";
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toast";
@@ -32,14 +32,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="flex min-h-full flex-col">
-        {/* 노출 조건(로그인 후 Avatar 32로 교체, 본문에 흰 버튼이 있으면 목록 만들기 숨김)은 미정 */}
-        <Header href="/">
-          <Button variant="primary" size="sm">
-            목록 만들기
-          </Button>
-          <HeaderLoginButton />
-        </Header>
-        <QueryProvider>{children}</QueryProvider>
+        {/* HeaderAccount가 로그인 여부를 불러오므로 Header도 QueryProvider 안에 둔다 */}
+        <QueryProvider>
+          {/* 노출 조건(본문에 흰 버튼이 있으면 목록 만들기 숨김)은 미정 */}
+          <Header href="/">
+            <Button variant="primary" size="sm">
+              목록 만들기
+            </Button>
+            <HeaderAccount />
+          </Header>
+          {children}
+        </QueryProvider>
         <Toaster />
       </body>
     </html>

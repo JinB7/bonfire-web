@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import "./globals.css";
 import { HeaderAccount } from "@/app/_components/header-account";
 import { Header } from "@/components/header";
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Button variant="primary" size="sm">
               목록 만들기
             </Button>
-            <HeaderAccount />
+            <Suspense fallback={null}>
+              <HeaderAccount />
+            </Suspense>
           </Header>
           {children}
         </QueryProvider>

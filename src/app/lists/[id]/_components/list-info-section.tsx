@@ -30,7 +30,7 @@ export interface ListInfoSectionProps {
   title: string;
   intro: string;
   /** 작성자. null이면 "비회원"으로 표시하고 아바타와 ⋯ 메뉴를 숨긴다 */
-  userId: number | null;
+  memberId: number | null;
   createdAt: string;
 }
 
@@ -38,10 +38,10 @@ export function ListInfoSection({
   tags,
   title,
   intro,
-  userId,
+  memberId,
   createdAt,
 }: ListInfoSectionProps) {
-  const isGuest = userId === null;
+  const isGuest = memberId === null;
 
   return (
     <header className="flex flex-col gap-4 border-b pb-8">

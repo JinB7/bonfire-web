@@ -41,7 +41,7 @@ export interface GameListDetail {
   title: string;
   intro: string;
   tagNames: string[];
-  userId: number | null;
+  memberId: number | null;
   createdAt: string;
   games: {
     appId: number;

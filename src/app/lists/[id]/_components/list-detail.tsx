@@ -37,7 +37,7 @@ export function ListDetail({ id }: ListDetailProps) {
         tags={list.tagNames}
         title={list.title}
         intro={list.intro}
-        userId={list.userId}
+        memberId={list.memberId}
         createdAt={list.createdAt}
       />
       <ListGamesSection games={list.games} />

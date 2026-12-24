@@ -3,8 +3,8 @@
 import { format } from "date-fns";
 import { Ellipsis } from "lucide-react";
 import Link from "next/link";
+import { SaveListToggle } from "@/app/lists/[id]/_components/save-list-toggle";
 import { IconButton } from "@/components/icon-button";
-import { SaveToggle } from "@/components/save-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,26 +20,28 @@ import {
 const DUMMY_LIST = {
   authorName: "지우",
   createdAt: "2026.11.30",
-  saves: 37,
-  saved: false,
   isAuthor: true,
 };
 
 export interface ListInfoSectionProps {
+  id: number;
   tags: string[];
   title: string;
   intro: string;
   /** 작성자. null이면 "비회원"으로 표시하고 아바타와 ⋯ 메뉴를 숨긴다 */
   memberId: number | null;
   createdAt: string;
+  saved: boolean;
 }
 
 export function ListInfoSection({
+  id,
   tags,
   title,
   intro,
   memberId,
   createdAt,
+  saved,
 }: ListInfoSectionProps) {
   const isGuest = memberId === null;
 
@@ -69,7 +71,7 @@ export function ListInfoSection({
           </span>
         </p>
         <div className="flex items-center gap-2">
-          {/* <SaveToggle saved={DUMMY_LIST.saved} count={DUMMY_LIST.saves} /> */}
+          <SaveListToggle id={id} saved={saved} />
           <Button variant="secondary">링크 복사</Button>
           {/* {!isGuest && DUMMY_LIST.isAuthor && (
             <DropdownMenu>

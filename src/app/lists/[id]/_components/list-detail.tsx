@@ -34,11 +34,13 @@ export function ListDetail({ id }: ListDetailProps) {
   return (
     <>
       <ListInfoSection
+        id={id}
         tags={list.tagNames}
         title={list.title}
         intro={list.intro}
         memberId={list.memberId}
         createdAt={list.createdAt}
+        saved={list.saved}
       />
       <ListGamesSection games={list.games} />
     </>

@@ -31,3 +31,9 @@ export const getGameDetail = (appId: number) =>
 
 export const createGameList = (body: CreateGameListRequest) =>
   apiRequest<void>({ url: "/curation-lists", method: "POST", data: body });
+
+export const saveGameList = (id: number) =>
+  apiRequest<void>({ url: `/curation-lists/${id}/save`, method: "POST" });
+
+export const unsaveGameList = (id: number) =>
+  apiRequest<void>({ url: `/curation-lists/${id}/save`, method: "DELETE" });

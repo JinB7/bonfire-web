@@ -43,6 +43,8 @@ export interface GameListDetail {
   tagNames: string[];
   memberId: number | null;
   createdAt: string;
+  // 내가 저장한 목록인지. 비로그인이면 false
+  saved: boolean;
   games: {
     appId: number;
     name: string;

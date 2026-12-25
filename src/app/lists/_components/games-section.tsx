@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { AddedGameRow } from "@/app/lists/new/_components/added-game-row";
+import { AddedGameRow } from "@/app/lists/_components/added-game-row";
 import { EmptyState } from "@/components/empty-state";
 import {
   GameSearch,

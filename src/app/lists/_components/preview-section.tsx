@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Circle } from "lucide-react";
-import type { AddedGame } from "@/app/lists/new/_components/games-section";
+import type { AddedGame } from "@/app/lists/_components/games-section";
 import { Button } from "@/components/ui/button";
 import { ListCard } from "@/features/game-list/components/list-card";
 import { useGameDetail } from "@/features/game-list/hooks/use-game-detail";
@@ -15,9 +15,12 @@ export interface PreviewSectionProps {
   selectedTagIds: number[];
   title: string;
   intro: string;
-  /** 등록 조건 체크리스트 */
+  /** 제출 조건 체크리스트의 제목 */
+  checksTitle: string;
+  /** 제출 조건 체크리스트 */
   checks: { label: string; done: boolean }[];
-  /** false면 등록 버튼을 끈다 */
+  submitLabel: string;
+  /** false면 제출 버튼을 끈다 */
   canSubmit: boolean;
 }
 
@@ -27,7 +30,9 @@ export function PreviewSection({
   selectedTagIds,
   title,
   intro,
+  checksTitle,
   checks,
+  submitLabel,
   canSubmit,
 }: PreviewSectionProps) {
   const { data: axes = [] } = useTags();
@@ -71,7 +76,7 @@ export function PreviewSection({
         imageAlt={imageGame?.name}
       />
       <div className="flex flex-col gap-2 rounded-lg border p-4">
-        <h3 className="text-caption text-fg-tertiary">등록하려면</h3>
+        <h3 className="text-caption text-fg-tertiary">{checksTitle}</h3>
         <ul className="flex flex-col gap-2">
           {checks.map((check) => (
             <li
@@ -98,7 +103,7 @@ export function PreviewSection({
         className="w-full"
         disabled={!canSubmit}
       >
-        등록
+        {submitLabel}
       </Button>
     </aside>
   );

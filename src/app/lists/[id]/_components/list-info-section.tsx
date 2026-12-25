@@ -16,11 +16,11 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useMe } from "@/features/member/hooks/use-me";
 
 const DUMMY_LIST = {
   authorName: "지우",
   createdAt: "2026.11.30",
-  isAuthor: true,
 };
 
 export interface ListInfoSectionProps {
@@ -43,7 +43,10 @@ export function ListInfoSection({
   createdAt,
   saved,
 }: ListInfoSectionProps) {
+  const { data: me } = useMe();
   const isGuest = memberId === null;
+  // 내 정보가 오기 전이나 비로그인이면 undefined라 비회원 목록(null)과도 같지 않다
+  const isAuthor = me?.id === memberId;
 
   return (
     <header className="flex flex-col gap-4 border-b pb-8">
@@ -73,7 +76,7 @@ export function ListInfoSection({
         <div className="flex items-center gap-2">
           <SaveListToggle id={id} saved={saved} />
           <Button variant="secondary">링크 복사</Button>
-          {/* {!isGuest && DUMMY_LIST.isAuthor && (
+          {isAuthor && (
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={<IconButton icon={Ellipsis} label="더보기" />}
@@ -84,14 +87,18 @@ export function ListInfoSection({
                 className="w-40"
               >
                 <DropdownMenuGroup>
-                  <DropdownMenuLinkItem render={<Link href="/lists/new" />}>
+                  {/* 다른 화면으로 가도 이 화면의 상태가 남으므로 누르면 메뉴를 닫는다 */}
+                  <DropdownMenuLinkItem
+                    closeOnClick
+                    render={<Link href={`/lists/${id}/edit`} />}
+                  >
                     수정
                   </DropdownMenuLinkItem>
-                  <DropdownMenuItem variant="danger">삭제</DropdownMenuItem>
+                  {/* <DropdownMenuItem variant="danger">삭제</DropdownMenuItem> */}
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-          )} */}
+          )}
         </div>
       </div>
     </header>

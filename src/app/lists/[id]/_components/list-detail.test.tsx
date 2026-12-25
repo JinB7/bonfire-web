@@ -156,3 +156,33 @@ describe("목록 저장", () => {
     },
   );
 });
+
+describe("목록 관리 메뉴", () => {
+  function mockListOfMember1(meId: number) {
+    mockedApiRequest.mockImplementation((async (config: AxiosRequestConfig) => {
+      if (config.url === "/members/me") return { id: meId, email: null };
+      if (config.url === "/curation-lists/1") return { ...LIST, memberId: 1 };
+      throw new Error(`모킹하지 않은 요청이에요: ${config.url}`);
+    }) as typeof apiRequest);
+  }
+
+  it("작성자면 '더보기'에 수정 페이지로 가는 '수정'이 있다", async () => {
+    mockListOfMember1(1);
+    await renderListDetail();
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: "더보기" }),
+    );
+
+    const editLink = await screen.findByRole("menuitem", { name: "수정" });
+    expect(editLink.getAttribute("href")).toBe("/lists/1/edit");
+  });
+
+  it("작성자가 아니면 '더보기'가 없다", async () => {
+    mockListOfMember1(2);
+    await renderListDetail();
+
+    await screen.findByRole("heading", { name: LIST.title });
+    expect(screen.queryByRole("button", { name: "더보기" })).toBeNull();
+  });
+});

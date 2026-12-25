@@ -3,8 +3,8 @@
 import { ListDetailSkeleton } from "@/app/lists/[id]/_components/list-detail-skeleton";
 import { ListGamesSection } from "@/app/lists/[id]/_components/list-games-section";
 import { ListInfoSection } from "@/app/lists/[id]/_components/list-info-section";
-import { ListLoadError } from "@/app/lists/[id]/_components/list-load-error";
-import { ListNotFound } from "@/app/lists/[id]/_components/list-not-found";
+import { ListLoadError } from "@/app/lists/_components/list-load-error";
+import { ListNotFound } from "@/app/lists/_components/list-not-found";
 import { useGameListDetail } from "@/features/game-list/hooks/use-game-list-detail";
 import { ApiError } from "@/lib/api/types";
 

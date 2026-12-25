@@ -5,6 +5,7 @@ import type {
   GameListDetail,
   GameListPage,
   GameSummary,
+  UpdateGameListRequest,
 } from "@/features/game-list/types/game-list";
 
 // tagIds는 쉼표로 이어 보낸다. axios 기본 배열 직렬화(tagIds[]=1)는 서버가 받지 못한다
@@ -31,6 +32,13 @@ export const getGameDetail = (appId: number) =>
 
 export const createGameList = (body: CreateGameListRequest) =>
   apiRequest<void>({ url: "/curation-lists", method: "POST", data: body });
+
+export const updateGameList = (id: number, body: UpdateGameListRequest) =>
+  apiRequest<void>({
+    url: `/curation-lists/${id}`,
+    method: "PUT",
+    data: body,
+  });
 
 export const saveGameList = (id: number) =>
   apiRequest<void>({ url: `/curation-lists/${id}/save`, method: "POST" });

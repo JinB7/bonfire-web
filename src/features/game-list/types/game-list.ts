@@ -17,6 +17,9 @@ export interface CreateGameListRequest {
   games: { appId: number; comment: string; sortOrder: number }[];
 }
 
+/** PUT /curation-lists/:id 본문. 등록과 같다 */
+export type UpdateGameListRequest = CreateGameListRequest;
+
 /** GET /curation-lists 응답 항목 */
 export interface GameListSummary {
   id: number;
@@ -40,6 +43,7 @@ export interface GameListDetail {
   id: number;
   title: string;
   intro: string;
+  tagIds: number[];
   tagNames: string[];
   memberId: number | null;
   createdAt: string;

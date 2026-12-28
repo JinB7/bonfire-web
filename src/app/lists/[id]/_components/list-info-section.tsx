@@ -3,7 +3,8 @@
 import { format } from "date-fns";
 import { Ellipsis } from "lucide-react";
 import Link from "next/link";
-import { SaveListToggle } from "@/app/lists/[id]/_components/save-list-toggle";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { IconButton } from "@/components/icon-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,8 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { DeleteListDialog } from "@/features/game-list/components/delete-list-dialog";
+import { SaveListToggle } from "@/features/game-list/components/save-list-toggle";
 import { useMe } from "@/features/member/hooks/use-me";
 
 const DUMMY_LIST = {
@@ -43,6 +46,8 @@ export function ListInfoSection({
   createdAt,
   saved,
 }: ListInfoSectionProps) {
+  const router = useRouter();
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const { data: me } = useMe();
   const isGuest = memberId === null;
   // 내 정보가 오기 전이나 비로그인이면 undefined라 비회원 목록(null)과도 같지 않다
@@ -94,11 +99,23 @@ export function ListInfoSection({
                   >
                     수정
                   </DropdownMenuLinkItem>
-                  {/* <DropdownMenuItem variant="danger">삭제</DropdownMenuItem> */}
+                  <DropdownMenuItem
+                    variant="danger"
+                    onClick={() => setDeleteOpen(true)}
+                  >
+                    삭제
+                  </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+
+          <DeleteListDialog
+            id={id}
+            open={deleteOpen}
+            onOpenChange={setDeleteOpen}
+            onDeleted={() => router.replace("/")}
+          />
         </div>
       </div>
     </header>

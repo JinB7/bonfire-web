@@ -40,6 +40,9 @@ export const updateGameList = (id: number, body: UpdateGameListRequest) =>
     data: body,
   });
 
+export const deleteGameList = (id: number) =>
+  apiRequest<void>({ url: `/curation-lists/${id}`, method: "DELETE" });
+
 export const saveGameList = (id: number) =>
   apiRequest<void>({ url: `/curation-lists/${id}/save`, method: "POST" });
 

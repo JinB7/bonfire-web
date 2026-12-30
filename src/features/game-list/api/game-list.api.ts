@@ -4,6 +4,7 @@ import type {
   GameDetail,
   GameListDetail,
   GameListPage,
+  GameListSummary,
   GameSummary,
   UpdateGameListRequest,
 } from "@/features/game-list/types/game-list";
@@ -17,6 +18,12 @@ export const getGameLists = (tagIds: number[], cursorId?: number) =>
       tagIds: tagIds.length > 0 ? tagIds.join(",") : undefined,
     },
   });
+
+export const getMyGameLists = () =>
+  apiRequest<GameListSummary[]>({ url: "/curation-lists/me" });
+
+export const getSavedGameLists = () =>
+  apiRequest<GameListSummary[]>({ url: "/curation-lists/me/saved" });
 
 export const getGameListDetail = (id: number) =>
   apiRequest<GameListDetail>({ url: `/curation-lists/${id}` });

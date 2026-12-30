@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getMe } from "@/features/member/api/member.api";
 import { memberKeys } from "@/features/member/api/member.keys";
-import { ApiError } from "@/lib/api/types";
+import { isUnauthorized } from "@/lib/api/utils";
 
 // 비로그인(401)은 실패가 아니라 null로 돌려준다
 export const useMe = () => {
@@ -13,7 +13,7 @@ export const useMe = () => {
       try {
         return await getMe();
       } catch (error) {
-        if (error instanceof ApiError && error.status === 401) return null;
+        if (isUnauthorized(error)) return null;
         throw error;
       }
     },

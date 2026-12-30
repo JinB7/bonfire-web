@@ -16,7 +16,7 @@ import {
 import { toast } from "@/components/ui/toast";
 import { useSaveGameList } from "@/features/game-list/hooks/use-save-game-list";
 import { useMe } from "@/features/member/hooks/use-me";
-import { ApiError } from "@/lib/api/types";
+import { isUnauthorized } from "@/lib/api/utils";
 
 export interface SaveListToggleProps {
   id: number;
@@ -38,7 +38,7 @@ export function SaveListToggle({ id, saved }: SaveListToggleProps) {
     mutate(nextSaved, {
       onError: (error) => {
         // 화면을 보는 사이 로그인이 풀린 경우
-        if (error instanceof ApiError && error.status === 401) {
+        if (isUnauthorized(error)) {
           setLoginOpen(true);
           return;
         }

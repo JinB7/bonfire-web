@@ -20,7 +20,7 @@ export interface CreateGameListRequest {
 /** PUT /curation-lists/:id 본문. 등록과 같다 */
 export type UpdateGameListRequest = CreateGameListRequest;
 
-/** GET /curation-lists 응답 항목 */
+/** GET /curation-lists, /curation-lists/me, /curation-lists/me/saved 응답 항목 */
 export interface GameListSummary {
   id: number;
   title: string;

@@ -62,9 +62,10 @@ export function HeaderAccount() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" aria-label="계정" className="w-40">
           <DropdownMenuGroup>
-            {/* 마이페이지(S-04) 경로가 아직 정해지지 않아 href를 비워 둔다.
-                헤더는 이동해도 남아 있으므로 누르면 메뉴를 닫는다 */}
-            <DropdownMenuLinkItem closeOnClick>마이페이지</DropdownMenuLinkItem>
+            {/* 헤더는 이동해도 남아 있으므로 누르면 메뉴를 닫는다 */}
+            <DropdownMenuLinkItem closeOnClick render={<Link href="/me" />}>
+              마이페이지
+            </DropdownMenuLinkItem>
             <DropdownMenuItem onClick={handleLogout}>로그아웃</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

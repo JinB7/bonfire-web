@@ -16,10 +16,13 @@ export const useSaveGameList = (id: number) => {
     mutationFn: (saved: boolean) =>
       saved ? saveGameList(id) : unsaveGameList(id),
 
-    onSuccess: (_, saved) =>
+    onSuccess: (_, saved) => {
       queryClient.setQueryData<GameListDetail>(
         gameListKeys.listDetail(id),
         (list) => list && { ...list, saved },
-      ),
+      );
+      // Promise를 돌려주면 목록을 다시 받을 때까지 저장이 끝나지 않은 상태로 남는다. 기다리지 않는다
+      queryClient.invalidateQueries({ queryKey: gameListKeys.savedLists() });
+    },
   });
 };

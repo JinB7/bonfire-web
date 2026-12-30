@@ -244,3 +244,19 @@ describe("헤더 계정 메뉴 로그아웃", () => {
     },
   );
 });
+
+describe("헤더 계정 메뉴 마이페이지", () => {
+  it("'마이페이지'가 '/me'로 가는 링크다", async () => {
+    mockLoggedInServer();
+    renderHeaderAccount();
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: "계정 메뉴" }),
+    );
+
+    const myPageLink = await screen.findByRole("menuitem", {
+      name: "마이페이지",
+    });
+    expect(myPageLink.getAttribute("href")).toBe("/me");
+  });
+});

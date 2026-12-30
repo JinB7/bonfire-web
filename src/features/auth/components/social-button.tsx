@@ -4,7 +4,7 @@ import { cn } from "@/lib/styles/utils";
 
 const DEFAULT_LABEL = {
   naver: "네이버로 시작하기",
-  kakao: "카카오로 시작하기",
+  kakao: "카카오 로그인",
 } as const;
 
 export interface SocialButtonProps extends Omit<

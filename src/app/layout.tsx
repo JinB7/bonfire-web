@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Link from "next/link";
 import { Suspense } from "react";
 import "./globals.css";
 import { HeaderAccount } from "@/app/_components/header-account";
 import { Header } from "@/components/header";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toast";
 import { cn } from "@/lib/styles/utils";
 import { QueryProvider } from "@/providers/query-provider";
@@ -37,9 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <QueryProvider>
           {/* 노출 조건(본문에 흰 버튼이 있으면 목록 만들기 숨김)은 미정 */}
           <Header href="/">
-            <Button variant="primary" size="sm">
+            <Link
+              href="/lists/new"
+              className={buttonVariants({ variant: "primary", size: "sm" })}
+            >
               목록 만들기
-            </Button>
+            </Link>
             <Suspense fallback={null}>
               <HeaderAccount />
             </Suspense>

@@ -55,7 +55,8 @@ src/
 └── lib/
     ├── api/                        # HTTP 인프라만. 엔드포인트 호출은 두지 않는다
     │   ├── client.ts               # axios 인스턴스, 응답에서 data만 꺼내는 요청 함수 (api, apiRequest)
-    │   └── types.ts                # 공통 응답 타입 (ApiResponse<T>, ApiError)
+    │   ├── types.ts                # 공통 응답 타입 (ApiResponse<T>, ApiError)
+    │   └── utils.ts                # API 오류 판별 함수 (isUnauthorized)
     └── styles/
         └── utils.ts                # cn() (Bonfire 클래스를 등록한 tailwind-merge)
 ```
@@ -68,6 +69,11 @@ src/
   - 한 파일에서만 쓰는 상수는 따로 파일을 만들지 않고, 쓰는 파일 안에서 import 바로 아래에 선언한다
   - 같은 도메인 규칙 값(개수·글자 수 한도 등)을 여러 파일이 쓰면 `features/<도메인>/constants/<도메인>.constants.ts`에 모은다
   - 이름은 UPPER_SNAKE_CASE (`MAX_GAMES`)
+- 함수 위치
+  - 한 파일에서만 쓰는 함수는 쓰는 파일 안에 둔다
+  - 같은 로직을 두 파일 이상이 쓰면 공용 함수로 뺀다. 이미 반복된 코드를 합치는 것은 추측성 추상화가 아니다
+  - 도메인과 무관하면 `lib/<주제>/utils.ts`에 둔다 (`lib/api/utils.ts`의 `isUnauthorized`)
+- JSX의 이벤트 핸들러는 호출 한 번이면 인라인으로 쓴다 (`() => setOpen(true)`). 조건, 상태 계산, 여러 문장이 들어가면 `handleXxx` 함수로 뺀다
 - 컴포넌트는 `function` 선언으로 쓰고 named export만 쓴다. 라우트 파일(page, layout, loading, error 등)은 Next.js 규칙대로 default export
 - props 타입은 `interface XxxProps`로 정의하고 export한다. union·조건부 타입이 필요할 때만 `type`
 - `src/components/ui/`의 shadcn 파일은 CLI가 만든 형태를 유지한다 (위 두 규칙 예외)

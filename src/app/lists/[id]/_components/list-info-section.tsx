@@ -35,6 +35,7 @@ export interface ListInfoSectionProps {
   memberId: number | null;
   createdAt: string;
   saved: boolean;
+  saveCount: number;
 }
 
 export function ListInfoSection({
@@ -45,6 +46,7 @@ export function ListInfoSection({
   memberId,
   createdAt,
   saved,
+  saveCount,
 }: ListInfoSectionProps) {
   const router = useRouter();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -79,7 +81,7 @@ export function ListInfoSection({
           </span>
         </p>
         <div className="flex items-center gap-2">
-          <SaveListToggle id={id} saved={saved} />
+          <SaveListToggle id={id} saved={saved} saveCount={saveCount} />
           <Button variant="secondary">링크 복사</Button>
           {isAuthor && (
             <DropdownMenu>

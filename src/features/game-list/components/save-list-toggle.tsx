@@ -21,9 +21,10 @@ import { isUnauthorized } from "@/lib/api/utils";
 export interface SaveListToggleProps {
   id: number;
   saved: boolean;
+  saveCount: number;
 }
 
-export function SaveListToggle({ id, saved }: SaveListToggleProps) {
+export function SaveListToggle({ id, saved, saveCount }: SaveListToggleProps) {
   const [loginOpen, setLoginOpen] = useState(false);
   const { data: me } = useMe();
   const { mutate, isPending } = useSaveGameList(id);
@@ -54,7 +55,11 @@ export function SaveListToggle({ id, saved }: SaveListToggleProps) {
 
   return (
     <>
-      <SaveToggle saved={saved} onPressedChange={handlePressedChange} />
+      <SaveToggle
+        saved={saved}
+        count={saveCount}
+        onPressedChange={handlePressedChange}
+      />
       <Dialog open={loginOpen} onOpenChange={setLoginOpen}>
         <DialogContent>
           <DialogHeader>

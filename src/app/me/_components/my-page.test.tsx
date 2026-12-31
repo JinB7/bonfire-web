@@ -32,6 +32,8 @@ function makeList(id: number, title: string): GameListSummary {
     headerImageUrl: null,
     previewGameNames: ["스타듀 밸리", "A Short Hike"],
     tagNames: ["힐링"],
+    // 카드마다 다른 값이 보이는지 확인하려고 id를 그대로 쓴다
+    saveCount: id,
   };
 }
 
@@ -246,6 +248,23 @@ describe("마이페이지 목록 조회", () => {
     await expectCards(SAVED_LISTS);
     expect(screen.queryByRole("link", { name: /수정$/ })).toBeNull();
     expect(screen.queryByRole("button", { name: /삭제$/ })).toBeNull();
+  });
+
+  it("두 탭 모두 카드마다 응답의 저장 수를 보여준다", async () => {
+    mockServer();
+    renderMyPage();
+
+    await expectCards(MY_LISTS);
+    for (const { saveCount } of MY_LISTS) {
+      expect(screen.getByText(`저장 ${saveCount}`)).toBeTruthy();
+    }
+
+    await selectTab(/^저장한 목록/);
+
+    await expectCards(SAVED_LISTS);
+    for (const { saveCount } of SAVED_LISTS) {
+      expect(screen.getByText(`저장 ${saveCount}`)).toBeTruthy();
+    }
   });
 });
 
@@ -588,13 +607,13 @@ describe("목록 상세에서 저장한 뒤 마이페이지", () => {
     {
       name: "저장하면",
       savedLists: SAVED_LISTS,
-      button: "저장",
+      button: "저장 1",
       savedTab: "저장한 목록 3",
     },
     {
       name: "저장을 취소하면",
       savedLists: [DETAIL_LIST, ...SAVED_LISTS],
-      button: "저장됨",
+      button: "저장됨 1",
       savedTab: "저장한 목록 2",
     },
   ])(

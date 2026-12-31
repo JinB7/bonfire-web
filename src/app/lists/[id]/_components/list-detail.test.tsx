@@ -22,6 +22,7 @@ const LIST = {
   tagNames: ["한두 시간"],
   memberId: null,
   createdAt: "2026-11-30T11:33:22.610283Z",
+  saveCount: 3,
   games: [],
 };
 
@@ -72,7 +73,8 @@ async function renderListDetail() {
   await screen.findByText("내 정보 확인됨");
 }
 
-const findToggle = (name: string) => screen.findByRole("button", { name });
+const findToggle = (label: string, count = LIST.saveCount) =>
+  screen.findByRole("button", { name: `${label} ${count}` });
 
 beforeEach(() => {
   mockedApiRequest.mockReset();
@@ -93,7 +95,7 @@ describe("목록 저장", () => {
 
     await userEvent.click(await findToggle("저장"));
 
-    expect(await findToggle("저장됨")).toBeTruthy();
+    expect(await findToggle("저장됨", 4)).toBeTruthy();
     expect(saveRequestMethods()).toEqual(["POST"]);
   });
 
@@ -103,7 +105,7 @@ describe("목록 저장", () => {
 
     await userEvent.click(await findToggle("저장됨"));
 
-    expect(await findToggle("저장")).toBeTruthy();
+    expect(await findToggle("저장", 2)).toBeTruthy();
     expect(saveRequestMethods()).toEqual(["DELETE"]);
   });
 

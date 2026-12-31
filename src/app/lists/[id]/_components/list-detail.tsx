@@ -41,6 +41,7 @@ export function ListDetail({ id }: ListDetailProps) {
         memberId={list.memberId}
         createdAt={list.createdAt}
         saved={list.saved}
+        saveCount={list.saveCount}
       />
       <ListGamesSection games={list.games} />
     </>

@@ -29,6 +29,7 @@ export interface GameListSummary {
   headerImageUrl: string | null;
   previewGameNames: string[];
   tagNames: string[];
+  saveCount: number;
 }
 
 /** GET /curation-lists 응답 (커서 기반 한 페이지) */
@@ -49,6 +50,7 @@ export interface GameListDetail {
   createdAt: string;
   // 내가 저장한 목록인지. 비로그인이면 false
   saved: boolean;
+  saveCount: number;
   games: {
     appId: number;
     name: string;

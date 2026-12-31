@@ -54,6 +54,8 @@ function makeList(
     headerImageUrl: null,
     previewGameNames: ["스타듀 밸리", "A Short Hike"],
     tagNames,
+    // 카드마다 다른 값이 보이는지 확인하려고 id를 그대로 쓴다
+    saveCount: id,
   };
 }
 
@@ -183,6 +185,14 @@ describe("홈 큐레이션 목록 피드", () => {
     expect(screen.getByText("퇴근길 10분 게임")).toBeTruthy();
     expect(screen.queryByText(LOADING_TEXT)).toBeNull();
     expect(screen.getByText("전체 목록")).toBeTruthy();
+  });
+
+  it("카드마다 응답의 저장 수를 보여준다", async () => {
+    mockApi(() => FIRST_PAGE);
+    renderWithQuery(<SituationFeed />);
+
+    expect(await screen.findByText("저장 42")).toBeTruthy();
+    expect(screen.getByText("저장 41")).toBeTruthy();
   });
 
   it("필터 칩을 고르면 tagIds로 첫 페이지를 다시 요청하고, 응답 카드를 거르지 않고 보여주며 선택 태그 이름을 문구에 보여준다", async () => {
